@@ -1,0 +1,30 @@
+{
+  "schema": "szl.native-frontend-projection/v1",
+  "repository": "szl-holdings/szl-brand",
+  "bundle_commit": "218476fd5eb54393eefbc153e5223c0f73194495",
+  "canonical_token_source": "90b1048c920ee54c35aa85cce96f9f4e06e85839",
+  "scope": "Only listed installed files are present. The unchanged SOURCE manifest describes the full upstream bundle.",
+  "attribution": "SZL Holdings \u00b7 ORCID 0009-0001-0110-4173",
+  "license": {
+    "code": "Apache-2.0",
+    "brand_assets": "CC BY 4.0"
+  },
+  "limits": "Source and byte provenance only; not runtime or independent signature verification.",
+  "installed": {
+    "szl-tokens.css": {
+      "source_commit": "218476fd5eb54393eefbc153e5223c0f73194495",
+      "source_path": "kanchay/szl-tokens.css",
+      "sha256": "94925165c9c80831cc67d6ea405ea468ab2aff57ef8474863b7431ca8391a57a"
+    },
+    "SOURCE.json": {
+      "source_commit": "218476fd5eb54393eefbc153e5223c0f73194495",
+      "source_path": "kanchay/SOURCE.json",
+      "sha256": "b243c96a93ab5b78e8093ae08e098ce051c8f61b6e45b90a9ebdce32fba36924"
+    },
+    "szl-icon-32.svg": {
+      "source_commit": "fd62fe5856ed8e5f660eaae5a9c52957cd71b0a7",
+      "source_path": "kit/logos/orbit-v2/suite/szl-icon-32.svg",
+      "sha256": "6e2b7d72a3af3d9602b79de41df0194ede6496a9661f057108ec224c0efc92e6"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "evidence_url": "https://github.com/szl-holdings/szl-router/tree/343584fb32c3b2d40d5d81ebe74c8fedabb7b2ea/space",
+  "product_class": "FLAGSHIP_LLM_GATEWAY",
+  "public_space": "SZLHOLDINGS/llm-router-live",
+  "relation": "exact-deployed-subtree",
+  "schema": "szl.source-binding/v1",
+  "source_path": "space",
+  "source_repository": "szl-holdings/szl-router",
+  "source_revision": "343584fb32c3b2d40d5d81ebe74c8fedabb7b2ea"
+}
