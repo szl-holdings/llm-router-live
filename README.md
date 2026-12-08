@@ -1,29 +1,48 @@
 # llm-router-live
-Backing repo for HF Space SZLHOLDINGS/llm-router-live (szl-holdings estate alignment, LAP133 fire)
 
-## Source-binding contract
+Live status dashboard for the SZL Holdings model router: scans estate repos for szl_router.yaml registrations, renders one page with every service, its assistant/reviewer routes, and live health of the providers behind them.
 
-The GitHub source of truth is https://github.com/szl-holdings/szl-router on the `main` branch.
+Also the backing repo for the HF Space SZLHOLDINGS/llm-router-live (szl-holdings estate alignment, LAP133 fire) - see the source-binding contract below.
 
-This `llm-router-live` repository is a backing/provenance surface, not the source of truth. The Hugging Face Space is `SZLHOLDINGS/llm-router-live`.
+Honest by design: every status shown is a measurement taken seconds ago - never a claim. Providers that were not probed are shown as not probed.
 
-The HF revision and runtime stage below are public observations. Production acceptance and readiness remain **UNVERIFIED** until an authenticated, owner-run parity receipt exists. That receipt must bind the GitHub source revision to an immutable HF revision and record the runtime SHA/stage and ready witnesses.
+## Install
 
-This file contains no keys and is not proof of production.
+```bash
+pip install .
+```
 
-## Observed public baseline and parity
+## Use
 
-A direct public Space lookup during this audit returned HF SHA `d3f5e49509d3b4641d75b72cbe56cc0c80cdd41d`, `runtime.stage=RUNNING`, and the same runtime SHA. Both reported domains had `stage=READY`. The public card metadata declared `source_repo=szl-holdings/szl-router`.
+```bash
+# scan a tree of repos for szl_router.yaml registrations
+szl-lrl scan --dir C:/SZL
 
-The public HF tree contained the 27 files in the governed GitHub `space/` subtree. Every common file had the same reported size and matching Git blob/object ID in both APIs. The HF tree also contained one HF-only file, `SOURCE_BINDING.json`, whose public contents declare `schema=szl.source-binding/v1`, `relation=exact-deployed-subtree`, source repository `szl-holdings/szl-router`, source path `space`, and source revision `343584fb32c3b2d40d5d81ebe74c8fedabb7b2ea`.
+# probe providers now (ollama fleet on the device + HF router) and print JSON
+szl-lrl check
 
-The current public GitHub `szl-router/main` head observed during this audit was the same `343584fb32c3b2d40d5d81ebe74c8fedabb7b2ea` revision. These are public metadata/tree and object-ID observations; they are not an owner-signed receipt, a live HTTP witness for every route, or a production authorization.
+# serve the dashboard (loopback only by default)
+szl-lrl serve --dir C:/SZL --port 8765
+```
 
-## Public verification checklist
+The serve command binds 127.0.0.1 only. It is a local operator console, not a public endpoint.
 
-These are proposed checks only; they were not run as an authenticated parity acceptance.
+## What it checks
 
-- [ ] Inspect the public GitHub contents on `main`: https://api.github.com/repos/szl-holdings/szl-router/contents?ref=main. Review `README.md`, `PROVENANCE.md`, `pyproject.toml`, `tests/`, and `space/`; record the protected source revision.
-- [ ] Inspect public HF Space metadata: https://huggingface.co/api/spaces/SZLHOLDINGS/llm-router-live. Record revision and runtime fields exactly as returned, without inferring production readiness.
-- [ ] Inspect the public HF Space file tree: https://huggingface.co/api/spaces/SZLHOLDINGS/llm-router-live/tree/main?recursive=true. Compare the returned file set, sizes, and object IDs with the governed GitHub source; review `SOURCE_BINDING.json`.
-- [ ] Obtain the authenticated, owner-run parity receipt and live readiness witnesses before changing any **UNVERIFIED** status; public metadata or file listings alone are not acceptance evidence.
+- ollama fleet: GET /api/tags on 127.0.0.1:11434 - which estate models are loaded
+- HF router: GET /v1/models on router.huggingface.co - cloud route reachability
+- each registration: service name, kind, assistant route, reviewer route, usage
+
+## Estate wiring
+
+Registered in szl_router (see szl_router.yaml): assistant route szl-nemotron, governance review by Kimi Pro.
+
+## Source-binding contract (estate alignment, from OPS34 LAP133 audit)
+
+The GitHub source of truth for the Space's application is https://github.com/szl-holdings/szl-router on the `main` branch. This `llm-router-live` repository is a backing/provenance surface for the HF Space `SZLHOLDINGS/llm-router-live`, plus the Python tooling above.
+
+The HF revision and runtime stage are public observations. Production acceptance and readiness remain **UNVERIFIED** until an authenticated, owner-run parity receipt exists. That receipt must bind the GitHub source revision to an immutable HF revision and record the runtime SHA/stage and ready witnesses. This file contains no keys and is not proof of production.
+
+## License
+
+MIT - SZL Holdings
