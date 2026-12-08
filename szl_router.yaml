@@ -1,0 +1,10 @@
+# szl_router service registration - llm-router-live
+service: llm-router-live
+kind: tool
+provider_routes:
+  assistant: szl-nemotron        # NVIDIA Nemotron-3-Nano-30B-A3B via HF router
+  reviewer: kimi-k3.1-pro        # Kimi Pro workhorse (governing reviewer)
+usage: |
+  Scans estate repos for szl_router.yaml registrations and renders a live
+  dashboard with measured provider health (ollama fleet + HF router).
+  Binds loopback only when serving.
