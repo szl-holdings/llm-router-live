@@ -1,0 +1,33 @@
+{
+  "schema_version": "szl.router.public-provenance/v2",
+  "evidence_state": "SNAPSHOT",
+  "measurement_state": "NOT_MEASURED",
+  "captured_at": "2026-07-11T16:15:47Z",
+  "providers": [
+    {"provider_id": "provider-sovereign-01", "provider_class": "self_hosted_inference", "tier": "sovereign", "sovereign": true, "configured": true, "live_reachable": "NOT_MEASURED", "last_probe_at": null, "probe_receipt_id": null},
+    {"provider_id": "provider-sovereign-02", "provider_class": "self_hosted_inference", "tier": "sovereign", "sovereign": true, "configured": false, "live_reachable": "NOT_MEASURED", "last_probe_at": null, "probe_receipt_id": null},
+    {"provider_id": "provider-sovereign-03", "provider_class": "self_hosted_inference", "tier": "sovereign", "sovereign": true, "configured": false, "live_reachable": "NOT_MEASURED", "last_probe_at": null, "probe_receipt_id": null},
+    {"provider_id": "provider-free-01", "provider_class": "hosted_inference", "tier": "free-grid", "sovereign": false, "configured": true, "live_reachable": "NOT_MEASURED", "last_probe_at": null, "probe_receipt_id": null},
+    {"provider_id": "provider-free-02", "provider_class": "hosted_inference", "tier": "free-grid", "sovereign": false, "configured": true, "live_reachable": "NOT_MEASURED", "last_probe_at": null, "probe_receipt_id": null},
+    {"provider_id": "provider-free-03", "provider_class": "hosted_inference", "tier": "free-grid", "sovereign": false, "configured": false, "live_reachable": "NOT_MEASURED", "last_probe_at": null, "probe_receipt_id": null},
+    {"provider_id": "provider-free-04", "provider_class": "hosted_inference", "tier": "free-grid", "sovereign": false, "configured": false, "live_reachable": "NOT_MEASURED", "last_probe_at": null, "probe_receipt_id": null},
+    {"provider_id": "provider-paid-01", "provider_class": "hosted_inference", "tier": "paid-grid", "sovereign": false, "configured": false, "live_reachable": "NOT_MEASURED", "last_probe_at": null, "probe_receipt_id": null}
+  ],
+  "logical_models": {
+    "szl-large": ["provider-sovereign-01", "provider-sovereign-02", "provider-sovereign-03", "provider-free-01", "provider-free-02", "provider-paid-01"],
+    "szl-fast": ["provider-sovereign-03", "provider-sovereign-01", "provider-sovereign-02", "provider-free-01", "provider-free-02"],
+    "szl-coder": ["provider-sovereign-01", "provider-sovereign-02", "provider-sovereign-03", "provider-free-02", "provider-free-01"]
+  },
+  "embed_models": {
+    "bge-large": ["provider-sovereign-03", "provider-sovereign-01", "provider-sovereign-02"]
+  },
+  "default_model": "szl-large",
+  "redaction": {
+    "state": "APPLIED",
+    "policy": "Provider names, network locations, endpoints, credentials, and private model targets are not public."
+  },
+  "limits": [
+    "configured is inventory state only; it does not mean reachable or available.",
+    "Every provider is NOT_MEASURED until a bounded live probe emits a public receipt."
+  ]
+}
