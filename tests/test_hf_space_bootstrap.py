@@ -1,14 +1,17 @@
 from __future__ import annotations
 
 import importlib.util
+from importlib.machinery import SourceFileLoader
 import sys
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-ROOT = Path(__file__).resolve().parents[2]
-SCRIPT = ROOT / "scripts" / "hf_space_bootstrap.py"
-SPEC = importlib.util.spec_from_file_location("hf_space_bootstrap", SCRIPT)
+UPSTREAM = Path(__file__).resolve().parent / "fixtures" / "szl-router"
+SCRIPT = UPSTREAM / "hf_space_bootstrap.py.txt"
+SPEC = importlib.util.spec_from_loader(
+    "hf_space_bootstrap", SourceFileLoader("hf_space_bootstrap", str(SCRIPT))
+)
 assert SPEC is not None and SPEC.loader is not None
 bootstrap = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = bootstrap

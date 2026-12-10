@@ -1,0 +1,31 @@
+{
+  "files": {
+    ".github/workflows/hf-space-deploy.yml": {
+      "fixture": "hf-space-deploy.yml.txt",
+      "git_blob": "03ba2261e2128d27f7ef6892f481ec3a137e55ec",
+      "sha256": "9c4b3fd8fe2aeb5efb686cc5175d565bd0679a0239a116e2473c1ddfc326d7d5"
+    },
+    "LICENSE": {
+      "fixture": "LICENSE",
+      "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "scripts/hf_space_bootstrap.py": {
+      "fixture": "hf_space_bootstrap.py.txt",
+      "git_blob": "de71691a9a69014c474fd0b5ac634b58dde485a6",
+      "sha256": "e0596aa42ebc346f5f9438fd585b0d0881b0af2093054131b090fe3dc2ba5c8d"
+    },
+    "scripts/hf_space_deploy.py": {
+      "fixture": "hf_space_deploy.py.txt",
+      "git_blob": "c178473bf322df3261d766c68005cfc4c4ecdc28",
+      "sha256": "d7f275479a9561d6408fe1e444a5db8e8f230a1f4f476e3b80f5c4732ca5708f"
+    },
+    "space/README.md": {
+      "fixture": "README.md.txt",
+      "git_blob": "23d06c39f5a4d91073435aa8c3d502a95050697a",
+      "sha256": "a4620e462bad308f4640145d5f37de62a09a7c266645aaa0bcfc853c3a2e5ea9"
+    }
+  },
+  "source_repository": "szl-holdings/szl-router",
+  "source_revision": "343584fb32c3b2d40d5d81ebe74c8fedabb7b2ea"
+}
