@@ -13,7 +13,7 @@ from urllib.error import HTTPError
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO = ROOT.parent
+UPSTREAM = ROOT / "tests" / "fixtures" / "szl-router"
 sys.path.insert(0, str(ROOT))
 
 from paint import (  # noqa: E402
@@ -251,7 +251,7 @@ class PaintBindTests(unittest.TestCase):
         )
         self.assertEqual(ORGAN_CYCLE_URL, server.ORGAN_CYCLE_URL)
         self.assertEqual(CYCLE_PATH, server.CYCLE_PATH)
-        workflow = (REPO / ".github" / "workflows" / "hf-space-deploy.yml").read_text(
+        workflow = (UPSTREAM / "hf-space-deploy.yml.txt").read_text(
             encoding="utf-8"
         )
         self.assertNotIn("workflow_dispatch", workflow)

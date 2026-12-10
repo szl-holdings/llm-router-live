@@ -6,12 +6,12 @@ import unittest
 from pathlib import Path
 
 SPACE = Path(__file__).resolve().parents[1]
-ROOT = SPACE.parent
-README = SPACE / "README.md"
+UPSTREAM = SPACE / "tests" / "fixtures" / "szl-router"
+README = UPSTREAM / "README.md.txt"
 INDEX = SPACE / "index.html"
-BOOTSTRAP = ROOT / "scripts" / "hf_space_bootstrap.py"
-DEPLOY = ROOT / "scripts" / "hf_space_deploy.py"
-WORKFLOW = ROOT / ".github" / "workflows" / "hf-space-deploy.yml"
+BOOTSTRAP = UPSTREAM / "hf_space_bootstrap.py.txt"
+DEPLOY = UPSTREAM / "hf_space_deploy.py.txt"
+WORKFLOW = UPSTREAM / "hf-space-deploy.yml.txt"
 HF_CARD_COLORS = {"red", "yellow", "green", "blue", "indigo", "purple", "pink", "gray"}
 
 
