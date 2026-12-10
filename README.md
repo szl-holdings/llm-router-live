@@ -43,6 +43,24 @@ The GitHub source of truth for the Space's application is https://github.com/szl
 
 The HF revision and runtime stage are public observations. Production acceptance and readiness remain **UNVERIFIED** until an authenticated, owner-run parity receipt exists. That receipt must bind the GitHub source revision to an immutable HF revision and record the runtime SHA/stage and ready witnesses. This file contains no keys and is not proof of production.
 
+## Verify the router contract
+
+Run `python -m pytest -q` after installing the project and pytest. The
+dashboard, registry, and Space surface tests run against this checkout.
+The upstream Space card, publisher, bootstrap, and workflow belong to
+[szl-router](https://github.com/szl-holdings/szl-router). Their test inputs
+under `tests/fixtures/szl-router/` come from the revision in
+`SOURCE_BINDING.json`. The bootstrap tests inject a fake provider. Only
+the canonical project publishes the Space.
+
+CI runs `python tests/test_bound_contract.py` before pytest. It fetches
+the public Git commit and compares the five original blobs byte for byte,
+including the upstream Apache license. Offline tests also check the manifest
+and its link to the source revision. To update the binding, export the five
+paths listed in `tests/test_bound_contract.py` with `git show REV:PATH`,
+preserving exact bytes. Refresh the SHA-256 and Git blob IDs in the fixture
+manifest and review the updated source before running both checks.
+
 ## License
 
 MIT - SZL Holdings
