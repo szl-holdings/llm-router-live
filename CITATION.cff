@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata in this file."
+title: "llm-router-live"
+abstract: "Backing repo for HF Space SZLHOLDINGS/llm-router-live (szl-holdings estate alignment, LAP133 fire)"
+type: software
+authors:
+  - name: "SZL Holdings"
+repository-code: "https://github.com/szl-holdings/llm-router-live"
+license: MIT

@@ -6,7 +6,19 @@ Also the backing repo for the HF Space SZLHOLDINGS/llm-router-live (szl-holdings
 
 Honest by design: every status shown is a measurement taken seconds ago - never a claim. Providers that were not probed are shown as not probed.
 
+## Scope and data boundary
+
+The repository scans estate repos for `szl_router.yaml` registrations, renders service routes and provider health, and serves a local operator console on `127.0.0.1`. Clinical use and clinical data handling are UNKNOWN: the excerpt does not describe the repository as non-clinical and defines no patient-data, PHI, or synthetic-only policy.
+
 ## Install
+
+## What this is NOT
+
+- It is not a public endpoint; `serve` binds `127.0.0.1` only.
+- It is not the Space application's GitHub source of truth; that source is `szl-holdings/szl-router` on `main`.
+- It is not the Space publisher; only the canonical project publishes the Space.
+- It is not proof of production. Production acceptance and readiness remain UNVERIFIED until the specified authenticated, owner-run parity receipt exists.
+- It does not infer provider status without a probe; unprobed providers are shown as not probed.
 
 ```bash
 pip install .
